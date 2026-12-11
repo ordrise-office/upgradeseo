@@ -5,8 +5,12 @@
   // Explicit, never inferred. The fallback for an unset value is
   // "cloudflare_access", but "local_noauth" disables authentication entirely,
   // so the mode that gates every request is stated rather than defaulted.
-  "vars": { "AUTH_MODE": "local_noauth", "BYPASS_EMAIL_VERIFICATION": "true" },
-  "workers_dev": false,
+  "vars": {
+    "AUTH_MODE": "hosted",
+    "BYPASS_EMAIL_VERIFICATION": "true",
+    "BETTER_AUTH_URL": "https://upgradeseo.prettyreward.workers.dev",
+  },
+  "workers_dev": true,
   "compatibility_date": "2025-09-02",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "observability": {
