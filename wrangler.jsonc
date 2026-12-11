@@ -2,19 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "upgradeseo",
   "main": "src/server.ts",
-  // Mounted under the marketing site rather than its own hostname. The trailing
-  // * is required: without it only the exact path matches and every asset and
-  // API call below it falls through to Ghost.
-  "routes": [
-    {
-      "pattern": "upgrade.ventures/UpgradeSEO*",
-      "zone_name": "upgrade.ventures",
-    },
-  ],
   // Explicit, never inferred. The fallback for an unset value is
   // "cloudflare_access", but "local_noauth" disables authentication entirely,
   // so the mode that gates every request is stated rather than defaulted.
-  "vars": { "AUTH_MODE": "hosted", "BYPASS_EMAIL_VERIFICATION": "true" },
+  "vars": { "AUTH_MODE": "local_noauth", "BYPASS_EMAIL_VERIFICATION": "true" },
+  "workers_dev": true,
   "compatibility_date": "2025-09-02",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "observability": {
@@ -119,18 +111,18 @@
   "kv_namespaces": [
     {
       "binding": "KV",
-      "id": "ceaa1d0011c9461f9b619ecfc329e575",
+      "id": "54eecd0e66684b74ad2b2a0e253d44bb",
     },
     {
       "binding": "OAUTH_KV",
-      "id": "88a50a640a0e4dc1b8e845fba7274c0c",
+      "id": "26629b3c81204718a9a858132c27d602",
     },
   ],
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "upgradeseo",
-      "database_id": "918c71a0-c91b-4917-99b7-8b652fea7748",
+      "database_id": "0ec595da-da93-439b-8438-3d1b07f4b1c3",
       "migrations_dir": "drizzle",
     },
   ],
@@ -150,10 +142,4 @@
   //     "localConnectionString": "postgres://upgradeseo:upgradeseo@localhost:5433/upgradeseo",
   //   },
   // ],
-  "r2_buckets": [
-    {
-      "bucket_name": "upgradeseo",
-      "binding": "R2",
-    },
-  ],
 }
